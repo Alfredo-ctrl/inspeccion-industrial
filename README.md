@@ -165,9 +165,11 @@ El directorio `huggingface/` contiene todos los archivos necesarios para crear u
 2. Haz clic en **Create new Space**.
 3. Asigna un nombre (ej. `inspeccion-industrial-control`) y selecciona **SDK: Gradio**.
 4. Clona el repositorio del Space o usa la interfaz web para subir los archivos de la carpeta `huggingface/`.
-5. Hugging Face compilará la aplicación y te proporcionará tu enlace público (ej. `https://huggingface.co/spaces/<tu-usuario>/inspeccion-industrial-control`).
-6. Coloca tu enlace público aquí:
-   - **Enlace Público:** `[COLOCAR ENLACE DE HUGGING FACE SPACES AQUÍ]`
+5. Hugging Face compilará la aplicación y te proporcionará tu enlace público permanente.
+
+> **Enlace público activo para pruebas (túnel Gradio Live):**  
+> 🔗 [https://1e25c983e8c88e967a.gradio.live](https://1e25c983e8c88e967a.gradio.live)  
+> *(Válido en vivo para demostración inmediata en cualquier navegador o celular).*
 
 ---
 
