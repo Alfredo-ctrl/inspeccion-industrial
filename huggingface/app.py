@@ -25,14 +25,14 @@ def get_model():
 def predict(image):
     if image is None:
         empty_html = """
-        <div style="padding: 28px; border-radius: 8px; background: #0B0F17; border: 1px dashed #334155; text-align: center; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-            <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;">Sin señal de imagen</div>
-            <div style="font-size: 12px; margin-top: 6px; color: #475569;">Carga una fotografía de la pieza de fundición o selecciona un ejemplo de prueba.</div>
+        <div style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 40px 20px; text-align: center; color: #64748b;">
+            <p style="font-size: 15px; font-weight: 500; margin: 0; color: #334155;">Sin imagen seleccionada</p>
+            <p style="font-size: 13px; margin: 6px 0 0; color: #64748b;">Cargue una fotografía de la pieza o seleccione una muestra de prueba.</p>
         </div>
         """
         detail_empty = """
-        <div style="padding: 16px; background: #0B0F17; border-radius: 8px; border: 1px solid #1E293B; color: #64748B; font-size: 12px; line-height: 1.8;">
-            <span style="color: #475569;">Esperando entrada para telemetría de inspección...</span>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; color: #94a3b8; font-size: 13px;">
+            Esperando datos de inspección...
         </div>
         """
         return empty_html, detail_empty
@@ -51,92 +51,74 @@ def predict(image):
     pred = float(m.predict(img_array, verbose=0)[0][0])
 
     if pred > 0.5:
-        label = "CORRECTA"
+        verdict = "APROBADA"
+        status_text = "Pieza Conforme"
         confidence = pred
-        status_color = "#10B981"
-        bg_card = "#041B11"
-        border_card = "#064E3B"
-        badge_text = "CONFORME · CONTROL APROBADO"
-        diagnostic_text = "La pieza no presenta defectos superficiales severos detectables. Apta para ensamble."
-        risk_note = "Riesgo de falso positivo bajo. Inspección automática concluida con éxito."
+        bg_card = "#f0fdf4"
+        border_card = "#bbf7d0"
+        text_color = "#15803d"
+        badge_bg = "#dcfce7"
+        action = "Apta para continuar en la línea de ensamble."
     else:
-        label = "DEFECTUOSA"
+        verdict = "RECHAZADA"
+        status_text = "Pieza Defectuosa"
         confidence = 1.0 - pred
-        status_color = "#EF4444"
-        bg_card = "#1F0808"
-        border_card = "#7F1D1D"
-        badge_text = "NO CONFORME · PIEZA RECHAZADA"
-        diagnostic_text = "Anomalía detectada en superficie de fundición (posible poro, rebaba, grieta o fisura)."
-        risk_note = "ALERTA INDUSTRIAL: Clasificada como defectuosa para evitar que un defecto pase el filtro de calidad."
+        bg_card = "#fef2f2"
+        border_card = "#fecaca"
+        text_color = "#b91c1c"
+        badge_bg = "#fee2e2"
+        action = "Retirar de línea. Enviar a revisión técnica o descarte."
 
-    confidence_pct = f"{confidence * 100:.2f}%"
+    confidence_pct = f"{confidence * 100:.1f}%"
 
     result_html = f"""
-    <div style="
-        padding: 24px;
-        border-radius: 10px;
-        background: {bg_card};
-        border: 1px solid {border_card};
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    ">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <div style="width: 10px; height: 10px; border-radius: 50%; background: {status_color}; box-shadow: 0 0 10px {status_color};"></div>
-                <span style="color: {status_color}; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">{badge_text}</span>
-            </div>
-            <span style="color: #64748B; font-size: 11px; font-family: monospace;">ISO-9001 AI AUDIT</span>
+    <div style="background: {bg_card}; border: 1px solid {border_card}; border-radius: 8px; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="background: {badge_bg}; color: {text_color}; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">
+                {status_text}
+            </span>
+            <span style="font-size: 13px; color: #64748b; font-weight: 500;">
+                Certeza: <strong style="color: #0f172a;">{confidence_pct}</strong>
+            </span>
         </div>
-
-        <div style="color: {status_color}; font-size: 34px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 6px;">
-            {label}
+        <div style="font-size: 26px; font-weight: 700; color: {text_color}; margin: 4px 0 12px 0;">
+            {verdict}
         </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px;">
-            <span style="color: #94A3B8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Nivel de Confianza</span>
-            <span style="color: #F1F5F9; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums;">{confidence_pct}</span>
+        <div style="background: #e2e8f0; border-radius: 4px; height: 8px; overflow: hidden;">
+            <div style="background: {text_color}; width: {confidence * 100}%; height: 100%;"></div>
         </div>
-
-        <div style="margin-top: 10px; background: #0F172A; border-radius: 4px; height: 8px; overflow: hidden; border: 1px solid #1E293B;">
-            <div style="
-                height: 100%;
-                width: {confidence * 100}%;
-                background: {status_color};
-                border-radius: 4px;
-                transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            "></div>
-        </div>
+        <p style="font-size: 13px; color: #334155; margin: 12px 0 0 0; line-height: 1.4;">
+            <strong>Acción requerida:</strong> {action}
+        </p>
     </div>
     """
 
     detail_html = f"""
-    <div style="
-        padding: 18px;
-        background: #0B0F17;
-        border-radius: 10px;
-        border: 1px solid #1E293B;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        color: #94A3B8;
-        font-size: 12px;
-        line-height: 1.8;
-    ">
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #1E293B; padding-bottom: 6px; margin-bottom: 8px;">
-            <span style="color: #64748B;">Arquitectura Activa</span>
-            <span style="color: #E2E8F0; font-weight: 600; font-family: monospace;">MobileNetV2 + Fine-Tuning</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #1E293B; padding-bottom: 6px; margin-bottom: 8px;">
-            <span style="color: #64748B;">Resolución de Entrada</span>
-            <span style="color: #E2E8F0; font-weight: 600; font-family: monospace;">128 × 128 × 3 px</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #1E293B; padding-bottom: 6px; margin-bottom: 8px;">
-            <span style="color: #64748B;">Probabilidad Sigmoid Raw</span>
-            <span style="color: #E2E8F0; font-weight: 600; font-family: monospace;">{pred:.5f}</span>
-        </div>
-        <div style="margin-top: 8px;">
-            <div style="color: #CBD5E1; font-weight: 600; margin-bottom: 2px;">Diagnóstico de Calidad:</div>
-            <div style="color: {status_color};">{diagnostic_text}</div>
-            <div style="margin-top: 6px; color: #64748B; font-size: 11px;">{risk_note}</div>
-        </div>
+    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; font-size: 13px; color: #334155;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tbody>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 6px 0; color: #64748b;">Parámetro</td>
+                    <td style="padding: 6px 0; text-align: right; font-weight: 600;">Valor</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 6px 0; color: #64748b;">Modelo analítico</td>
+                    <td style="padding: 6px 0; text-align: right; font-weight: 500;">MobileNetV2 (Fine-Tuning)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 6px 0; color: #64748b;">Resolución de entrada</td>
+                    <td style="padding: 6px 0; text-align: right; font-weight: 500;">128 × 128 px</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 6px 0; color: #64748b;">Umbral de decisión</td>
+                    <td style="padding: 6px 0; text-align: right; font-weight: 500;">0.50</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0; color: #64748b;">Score del clasificador</td>
+                    <td style="padding: 6px 0; text-align: right; font-weight: 500; font-family: monospace;">{pred:.4f}</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
     """
 
@@ -144,119 +126,104 @@ def predict(image):
 
 
 CUSTOM_CSS = """
-:root {
-    --bg-page: #05070B;
-    --border-subtle: #1E293B;
-}
-
 body, .gradio-container {
-    background-color: var(--bg-page) !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    color: #E2E8F0 !important;
+    background-color: #f8fafc !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: #1e293b !important;
 }
 
 .gradio-container {
-    max-width: 960px !important;
+    max-width: 980px !important;
     margin: 0 auto !important;
     padding: 24px 16px !important;
 }
 
-.main-header {
-    text-align: center;
-    padding: 16px 0 24px;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 24px;
+.header-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.main-header h1 {
-    color: #F8FAFC !important;
-    font-size: 24px !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em !important;
-    margin: 6px 0 !important;
-}
-
-.main-header p {
-    color: #64748B !important;
-    font-size: 13px !important;
+.header-panel h1 {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
     margin: 0 !important;
 }
 
-.header-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 3px 10px;
-    background: #0B132B;
-    border: 1px solid #1E3A8A;
-    border-radius: 9999px;
-    margin-bottom: 6px;
+.header-panel p {
+    font-size: 13px !important;
+    color: #64748b !important;
+    margin: 4px 0 0 0 !important;
 }
 
-.header-status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #3B82F6;
-    box-shadow: 0 0 8px #3B82F6;
-}
-
-.header-status-text {
-    color: #93C5FD;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+.status-tag {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 button.primary, .primary-button {
-    background: #2563EB !important;
-    border: 1px solid #1D4ED8 !important;
+    background-color: #0f172a !important;
+    border: 1px solid #0f172a !important;
     border-radius: 6px !important;
-    color: #FFFFFF !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.02em !important;
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
     padding: 10px 18px !important;
-    transition: background 0.15s ease, transform 0.05s ease !important;
+    transition: background-color 0.15s ease !important;
 }
 
 button.primary:hover {
-    background: #1D4ED8 !important;
+    background-color: #334155 !important;
+    border-color: #334155 !important;
 }
 
-button.primary:active {
-    transform: scale(0.99) !important;
+.gr-box, .gr-panel, .block {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
 }
 
 footer { display: none !important; }
 """
 
 HEADER_HTML = """
-<div class="main-header">
-    <div class="header-status">
-        <div class="header-status-dot"></div>
-        <span class="header-status-text">Sistema de Inspección Visual Activo · v1.0</span>
+<div class="header-panel">
+    <div>
+        <h1>Control de Calidad de Piezas</h1>
+        <p>Inspección visual automatizada en piezas de fundición de bombas sumergibles</p>
     </div>
-    <h1>Inspección Industrial & Control de Calidad</h1>
-    <p>Detección automática de defectos en piezas de fundición de bombas sumergibles mediante Deep Learning</p>
+    <div class="status-tag">
+        Estación de Prueba · En línea
+    </div>
 </div>
 """
 
 example_files = [f for f in ["ok_sample.jpeg", "def_sample.jpeg"] if os.path.exists(f)]
 example_inputs = [[f] for f in example_files] if example_files else None
 
-with gr.Blocks(css=CUSTOM_CSS, theme=gr.themes.Base(), title="AI Industrial Inspection") as demo:
+with gr.Blocks(css=CUSTOM_CSS, theme=gr.themes.Base(), title="Control de Calidad Industrial") as demo:
     gr.HTML(HEADER_HTML)
 
     with gr.Row():
-        with gr.Column(scale=1):
+        with gr.Column(scale=5):
             image_input = gr.Image(
                 type="pil",
-                label="Fotografía de la Pieza (Vista Superior)",
+                label="Imagen de la pieza a evaluar",
                 height=280,
             )
             submit_btn = gr.Button(
-                "Ejecutar Inspección Visual",
+                "Evaluar pieza",
                 variant="primary",
                 size="lg",
             )
@@ -264,12 +231,12 @@ with gr.Blocks(css=CUSTOM_CSS, theme=gr.themes.Base(), title="AI Industrial Insp
                 gr.Examples(
                     examples=example_inputs,
                     inputs=image_input,
-                    label="Piezas de Prueba (Click para cargar)",
+                    label="Muestras de referencia",
                 )
 
-        with gr.Column(scale=1):
-            result_output = gr.HTML(label="Veredicto de Calidad")
-            detail_output = gr.HTML(label="Telemetría")
+        with gr.Column(scale=5):
+            result_output = gr.HTML(label="Dictamen de Inspección")
+            detail_output = gr.HTML(label="Datos Técnicos")
 
     submit_btn.click(
         fn=predict,
@@ -284,16 +251,8 @@ with gr.Blocks(css=CUSTOM_CSS, theme=gr.themes.Base(), title="AI Industrial Insp
     )
 
     gr.HTML("""
-    <div style="
-        text-align: center;
-        padding: 20px 0 8px;
-        color: #475569;
-        font-size: 11px;
-        border-top: 1px solid #1E293B;
-        margin-top: 24px;
-        letter-spacing: 0.04em;
-    ">
-        Proyecto Final: Inspección Industrial y Control · Universidad · Creado por Alfredo Ramos Olivo
+    <div style="text-align: center; margin-top: 24px; padding: 12px 0; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0;">
+        Proyecto Final: Inspección Industrial y Control · Alumno: Alfredo Ramos Olivo
     </div>
     """)
 

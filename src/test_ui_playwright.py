@@ -35,11 +35,11 @@ def run_playwright_test():
 
         title = page.title()
         print(f"   Título de página: {title}")
-        assert "AI Industrial Inspection" in title, f"Título inesperado: {title}"
+        assert "Control de Calidad" in title, f"Título inesperado: {title}"
 
-        header_text = page.locator(".main-header h1").inner_text()
+        header_text = page.locator(".header-panel h1").inner_text()
         print(f"   Encabezado: {header_text}")
-        assert "Inspección Industrial" in header_text
+        assert "Control de Calidad" in header_text
 
         page.screenshot(path=os.path.join(RESULTS_DIR, "ui_initial_desktop.png"))
         print("   Captura guardada: results/ui_initial_desktop.png")
@@ -52,16 +52,16 @@ def run_playwright_test():
         print("   Captura guardada: results/ui_mobile_view.png")
         mobile_context.close()
 
-        print("\n3. Probando inspección con pieza CORRECTA (ok_sample.jpeg)...")
+        print("\n3. Probando inspección con pieza CONFORME (ok_sample.jpeg)...")
         file_input = page.locator("input[type='file']").first
         file_input.set_input_files(OK_IMAGE)
         time.sleep(1)
 
-        submit_btn = page.locator("button:has-text('Ejecutar Inspección Visual')").first
+        submit_btn = page.locator("button:has-text('Evaluar pieza')").first
         submit_btn.click()
 
-        page.wait_for_selector("text=CORRECTA", timeout=15000)
-        print("   Veredicto detectado: CORRECTA")
+        page.wait_for_selector("text=APROBADA", timeout=15000)
+        print("   Veredicto detectado: APROBADA (Pieza Conforme)")
 
         page.screenshot(path=os.path.join(RESULTS_DIR, "ui_prediction_ok.png"))
         print("   Captura guardada: results/ui_prediction_ok.png")
@@ -71,8 +71,8 @@ def run_playwright_test():
         time.sleep(1)
         submit_btn.click()
 
-        page.wait_for_selector("text=DEFECTUOSA", timeout=15000)
-        print("   Veredicto detectado: DEFECTUOSA")
+        page.wait_for_selector("text=RECHAZADA", timeout=15000)
+        print("   Veredicto detectado: RECHAZADA (Pieza Defectuosa)")
 
         page.screenshot(path=os.path.join(RESULTS_DIR, "ui_prediction_defectuosa.png"))
         print("   Captura guardada: results/ui_prediction_defectuosa.png")

@@ -168,7 +168,7 @@ El directorio `huggingface/` contiene todos los archivos necesarios para crear u
 5. Hugging Face compilará la aplicación y te proporcionará tu enlace público permanente.
 
 > **Enlace público activo para pruebas (túnel Gradio Live):**  
-> 🔗 [https://1e25c983e8c88e967a.gradio.live](https://1e25c983e8c88e967a.gradio.live)  
+> 🔗 [https://f1cb84538104253c03.gradio.live](https://f1cb84538104253c03.gradio.live)  
 > *(Válido en vivo para demostración inmediata en cualquier navegador o celular).*
 
 ---
