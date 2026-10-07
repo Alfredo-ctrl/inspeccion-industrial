@@ -219,13 +219,12 @@ HEADER_HTML = """
 
 
 def create_app():
+    examples_dir = os.path.join(BASE_DIR, "assets", "examples")
     example_paths = []
-    ex_ok = os.path.join(BASE_DIR, "assets", "examples", "ok_sample.jpeg")
-    ex_def = os.path.join(BASE_DIR, "assets", "examples", "def_sample.jpeg")
-    if os.path.exists(ex_ok):
-        example_paths.append([ex_ok])
-    if os.path.exists(ex_def):
-        example_paths.append([ex_def])
+    if os.path.exists(examples_dir):
+        files = sorted([f for f in os.listdir(examples_dir) if f.lower().endswith(('.jpeg', '.jpg', '.png'))])
+        for f in files:
+            example_paths.append([os.path.join(examples_dir, f)])
 
     with gr.Blocks(css=CUSTOM_CSS, theme=gr.themes.Base(), title="Control de Calidad Industrial") as app:
         gr.HTML(HEADER_HTML)

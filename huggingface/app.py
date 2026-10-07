@@ -209,8 +209,9 @@ HEADER_HTML = """
 </div>
 """
 
-example_files = [f for f in ["ok_sample.jpeg", "def_sample.jpeg"] if os.path.exists(f)]
-example_inputs = [[f] for f in example_files] if example_files else None
+current_dir = os.path.dirname(os.path.abspath(__file__))
+example_files = sorted([f for f in os.listdir(current_dir) if f.lower().endswith(('.jpeg', '.jpg', '.png')) and ('sample' in f or 'muestra' in f)])
+example_inputs = [[os.path.join(current_dir, f)] for f in example_files] if example_files else None
 
 with gr.Blocks(css=CUSTOM_CSS, theme=gr.themes.Base(), title="Control de Calidad Industrial") as demo:
     gr.HTML(HEADER_HTML)
