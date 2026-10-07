@@ -101,11 +101,13 @@ col1, col2 = st.columns([1, 1], gap="large")
 with col1:
     st.subheader("Cargar o Seleccionar Pieza")
     
-    # Muestras rápidas disponibles
     examples_dir = os.path.join(BASE_DIR, "assets", "examples")
     sample_files = []
     if os.path.exists(examples_dir):
         sample_files = sorted([f for f in os.listdir(examples_dir) if f.lower().endswith(('.jpeg', '.jpg', '.png'))])
+    if not sample_files:
+        examples_dir = BASE_DIR
+        sample_files = sorted([f for f in os.listdir(BASE_DIR) if f.lower().endswith(('.jpeg', '.jpg', '.png')) and ('def' in f or 'ok' in f or 'sample' in f)])
 
     input_mode = st.radio(
         "Modo de entrada:",
