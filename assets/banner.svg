@@ -1,0 +1,75 @@
+<svg width="1280" height="340" viewBox="0 0 1280 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Industrial Quality Control via Deep Learning and Transfer Learning</title>
+  <desc id="desc">Architectural specification banner for automated visual defect classification on metallic casting components using MobileNetV2 and Keras 3.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060911"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#1E293B" stroke-opacity="0.45" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" rx="12" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="12" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1278" height="338" rx="11" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Top Technical Bar -->
+  <line x1="0" y1="48" x2="1280" y2="48" stroke="#1E293B" stroke-width="1"/>
+  <text x="48" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#64748B" letter-spacing="1.5">SYS.ID // INSPECCION-INDUSTRIAL</text>
+  <text x="1232" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#38BDF8" letter-spacing="1.5">DOMAIN // DEEP LEARNING &amp; AUTOMATED QUALITY ASSURANCE</text>
+
+  <!-- Left Column -->
+  <g transform="translate(48, 92)">
+    <text x="0" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#38BDF8" letter-spacing="2">TENSORFLOW 2.20 // KERAS 3 // MOBILENETV2 FINE-TUNING</text>
+    <text x="0" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="38" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">Industrial Casting Defect Inspection</text>
+    <text x="0" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8">Automated binary defect detection for submersible pump impellers across 5 progressive neural architectures.</text>
+
+    <!-- Metric Specifications -->
+    <g transform="translate(0, 118)">
+      <rect x="0" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="16" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">TEST ACCURACY</text>
+      <text x="16" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#38BDF8">99.72%</text>
+
+      <rect x="190" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="206" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">DEFECT RECALL</text>
+      <text x="206" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#10B981">99.62%</text>
+
+      <rect x="380" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="396" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">F1-SCORE</text>
+      <text x="396" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#818CF8">99.70%</text>
+
+      <rect x="570" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="586" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">CORPUS SIZE</text>
+      <text x="586" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#F8FAFC">7,348 Castings</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Architecture Progression -->
+  <g transform="translate(850, 76)">
+    <rect width="382" height="220" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="20" y="28" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1">ARCHITECTURE BENCHMARK PROGRESSION</text>
+    <line x1="20" y1="40" x2="362" y2="40" stroke="#1E293B" stroke-width="1"/>
+
+    <rect x="20" y="54" width="342" height="32" rx="4" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="74" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#64748B">P1</text>
+    <text x="60" y="74" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#CBD5E1">Dense MLP Baseline</text>
+    <text x="348" y="74" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#94A3B8">91.89%</text>
+
+    <rect x="20" y="96" width="342" height="32" rx="4" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="116" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#38BDF8">P2</text>
+    <text x="60" y="116" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#CBD5E1">Custom 3-Block ConvNet</text>
+    <text x="348" y="116" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#38BDF8">96.78%</text>
+
+    <rect x="20" y="138" width="342" height="32" rx="4" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="158" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#818CF8">P3</text>
+    <text x="60" y="158" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#CBD5E1">MobileNetV2 Feature Extractor</text>
+    <text x="348" y="158" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#818CF8">95.24%</text>
+
+    <rect x="20" y="180" width="342" height="28" rx="4" fill="#0B1120" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="32" y="198" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#10B981">P4</text>
+    <text x="60" y="198" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC">MobileNetV2 Fine-Tuned</text>
+    <text x="348" y="198" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#10B981">99.72%</text>
+  </g>
+</svg>
