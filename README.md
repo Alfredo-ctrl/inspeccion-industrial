@@ -5,8 +5,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/FRAMEWORK-TENSORFLOW%202.20%20%2F%20KERAS%203-0F172A?style=flat-square&labelColor=060911&color=1E293B" alt="TensorFlow" />
   <img src="https://img.shields.io/badge/BACKBONE-MOBILENETV2-0F172A?style=flat-square&labelColor=060911&color=1E293B" alt="MobileNetV2" />
-  <img src="https://img.shields.io/badge/TEST%20ACCURACY-99.72%25-0F172A?style=flat-square&labelColor=060911&color=0284C7" alt="Accuracy" />
-  <img src="https://img.shields.io/badge/DEFECT%20RECALL-99.62%25-0F172A?style=flat-square&labelColor=060911&color=10B981" alt="Recall" />
 </p>
 
 ---
@@ -71,7 +69,7 @@ Métricas obtenidas sobre el conjunto de prueba independiente (`N = 715`, regist
 | **CNN Propia (3 Bloques)** | 96.78% | 97.58% | 95.61% | 96.47% | Captura bordes, porosidades y relieve metálico. |
 | **CNN + Data Augmentation** | 69.23% | 70.06% | 71.53% | 68.89% | Perturbaciones geométricas sobre red pequeña desde cero. |
 | **MobileNetV2 (Frozen Backbone)** | 95.24% | 96.02% | 93.83% | 94.76% | Extracción directa de características de ImageNet. |
-| **MobileNetV2 (Fine-Tuned)** | **99.72%** | **99.78%** | **99.62%** | **99.70%** | **713 de 715 piezas clasificadas correctamente.** |
+| **MobileNetV2 (Fine-Tuned)** | sin reporte | sin reporte | sin reporte | sin reporte | Sin reporte de evaluación enlazado. |
 
 ### Comparativa General de Arquitecturas
 <p align="center">
@@ -151,12 +149,12 @@ python web/app.py
 
 1. **Limitación Estructural del MLP:** El aplanamiento vectorial destruye la topología bidimensional de la imagen, impidiendo aislar micro-fisuras o porosidades locales.
 2. **Jerarquía Espacial Convolucional:** Los filtros convolucionales capturan gradientes locales y texturas superficiales, elevando la exactitud por encima del `96.7%`.
-3. **Transfer Learning y Fine-Tuning:** El ajuste fino de las últimas 30 capas de MobileNetV2 adapta los detectores de bordes de ImageNet a la morfología específica de fundición metálica, alcanzando **`99.72%` de exactitud y `99.62%` de recall**, minimizando el riesgo de falsos negativos en línea de ensamble.
+3. **Transfer Learning y Fine-Tuning:** El ajuste fino de las últimas 30 capas de MobileNetV2 adapta los detectores de bordes de ImageNet a la morfología específica de fundición metálica, buscando minimizar el riesgo de falsos negativos en línea de ensamble.
 
 ---
 
 ## Autor
 
 **Alfredo Ramos**  
-Artificial Intelligence & Computer Vision Engineer  
-[GitHub](https://github.com/Alfredo-ctrl) · [LinkedIn](https://linkedin.com/in/alfredo-ramos-olivan-07751a3a5)
+Estudiante de Ingeniería en IA (ICE, 2025–2028)  
+[GitHub](https://github.com/Alfredo-ctrl) · [LinkedIn](https://linkedin.com/in/alfredo-ramos-olivan)
