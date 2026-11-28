@@ -194,11 +194,11 @@ with col2:
                 st.write(f"- **Umbral de clasificación:** `0.5`")
                 st.write(f"- **Arquitectura:** `MobileNetV2 + Fine-Tuning (ImageNet)`")
                 st.write(f"- **Resolución procesada:** `{IMG_SIZE}x{IMG_SIZE} px (3 canales RGB)`")
-                st.write(f"- **Precisión global validada:** `99.72%`")
+                st.write("- **Métricas:** ver `results/results.json`")
 
 st.markdown("""
 <div class="footer-text">
     Proyecto Final: Inspección Industrial y Control de Calidad mediante Deep Learning<br>
-    Profesor: Guillermo R. Aragón Pacheco · Alumno: Alfredo Ramos Olivo
+    Profesor: Guillermo R. Aragón Pacheco · Alumno: Alfredo Ramos Olivan
 </div>
 """, unsafe_allow_html=True)
